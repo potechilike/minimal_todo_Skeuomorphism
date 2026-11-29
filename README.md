@@ -1,2 +1,0 @@
-# minimal_todo_Skeuomorphism
-Gemini+Museのバイブコーディングの産物
