@@ -1,6 +1,6 @@
-# iOS 6 Reminder
+# Skeuomorphism Reminder
 
-iOS 6 時代の見た目（スキューモーフィズム）を再現した、Web で動くリマインダーアプリです。
+スキューモーフィズムを再現した、Web で動くリマインダーアプリです。
 光沢のある青いナビバー、リネン背景、罫線入りの紙のようなリスト、凹んだ入力欄、つやつやのボタンが特徴です。
 
 **通知機能はありません。** タスクの管理だけを行うシンプルなアプリです。
@@ -23,7 +23,7 @@ URL: https://potechilike.github.io/minimal_todo_Skeuomorphism/
 
 ## 元にしたリポジトリ
 
-このアプリは [potechilike/minimal_todo](https://github.com/potechilike/minimal_todo) を下敷きに、機能はそのままに、見た目だけを iOS 6 風に変えたものです。
+このアプリは [potechilike/minimal_todo](https://github.com/potechilike/minimal_todo) を下敷きに、機能はそのままに、見た目だけを変えたものです。
 
 - Original: https://github.com/potechilike/minimal_todo
 
