@@ -5,6 +5,8 @@ iOS 6 時代の見た目（スキューモーフィズム）を再現した、We
 
 **通知機能はありません。** タスクの管理だけを行うシンプルなアプリです。
 
+URL: https://potechilike.github.io/minimal_todo_Skeuomorphism/
+
 ## これは何か
 
 - タスクの追加（期限・メモ付き）
@@ -52,15 +54,6 @@ open index.html        # macOS
 python3 -m http.server 8000
 # ブラウザで http://localhost:8000 を開く
 ```
-
-## GitHub Pages での公開方法
-
-1. このリポジトリを GitHub に push します。
-2. リポジトリの **Settings** を開きます。
-3. 左メニューの **Pages** を開きます。
-4. **Build and deployment** の Source で **Deploy from a branch** を選びます。
-5. Branch で **main** / **/ (root)** を選んで **Save** します。
-6. しばらく待つと `https://<ユーザー名>.github.io/<リポジトリ名>/` で公開されます。
 
 ## ファイル構成
 
