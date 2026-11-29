@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Tasks — iOS 6 Reminder</title>
+<style>
+:root{
+  --nav1:#b0c4de;--nav2:#6d8cb3;--nav3:#4a6b96;--nav4:#35557f;
+  --linen:#c5ccd4;--paper:#fdfdf8;--ink:#222;--muted:#6d6d72;
+  --red:#ff3b30;--green1:#9bdd7a;--green2:#4cae2c;--seg:#e9e9e9;
+}
+[data-theme="dark"]{
+  --nav1:#5a6a80;--nav2:#39485c;--nav3:#2b3849;--nav4:#1d2735;
+  --linen:#2b2e33;--paper:#f4f1e6;--ink:#1c1c1e;--muted:#6d6d72;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Helvetica Neue",Helvetica,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;background:#2e3237;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:18px 10px 32px;color:var(--ink)}
+.phone{width:100%;max-width:400px;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px #111;background:var(--linen);display:flex;flex-direction:column;min-height:720px;position:relative}
+.statusbar{height:20px;background:linear-gradient(#f2f2f2,#d9d9d9);color:#333;font-size:12px;font-weight:700;display:flex;justify-content:space-between;padding:2px 8px;border-bottom:1px solid #a6a6a6;text-shadow:0 1px 0 #fff}
+.navbar{background:linear-gradient(var(--nav1) 0%,var(--nav2) 48%,var(--nav3) 52%,var(--nav4) 100%);border-bottom:1px solid #22344d;box-shadow:inset 0 1px 0 rgba(255,255,255,.65);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.navbar::after{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.06));pointer-events:none}
+.nav-title{text-align:center;flex:1;z-index:1}
+.nav-title h1{color:#fff;font-size:20px;font-weight:700;text-shadow:0 -1px 0 rgba(0,0,0,.55),0 1px 1px rgba(0,0,0,.3);letter-spacing:.3px}
+.nav-title p{color:rgba(255,255,255,.92);font-size:11px;text-shadow:0 -1px 0 rgba(0,0,0,.5);margin-top:1px}
+.nav-btn{z-index:1;min-width:42px;height:30px;padding:0 9px;border-radius:6px;border:1px solid rgba(20,35,55,.75);background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,.08) 50%,rgba(0,0,0,.12) 51%,rgba(0,0,0,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 1px rgba(0,0,0,.3);color:#fff;font-size:15px;cursor:pointer;position:relative;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
+.nav-btn:active{filter:brightness(.82)}
+.trash-badge{position:absolute;top:-7px;right:-7px;background:radial-gradient(circle at 35% 30%,#ff9a94,#e5130d 70%);border:2px solid #fff;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:none;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.main{flex:1;padding:12px 10px 8px;background:var(--linen);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+.group{background:var(--paper);border:1px solid #a8adb3;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 #fff;overflow:hidden;margin-bottom:12px;background-image:linear-gradient(90deg,transparent 0 34px,rgba(255,90,90,.45) 34px 35px,transparent 35px),repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,140,190,.28) 27px 28px)}
+.group-pad{padding:10px 10px 10px 44px}
+label.flabel{display:block;font-size:11px;font-weight:700;color:#7a7a7a;text-transform:uppercase;letter-spacing:.4px;margin:6px 0 4px;text-shadow:0 1px 0 #fff}
+.inset{width:100%;border:1px solid #9a9a9a;border-radius:6px;background:linear-gradient(#e8e8e8,#fff 22%);box-shadow:inset 0 2px 4px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.7);padding:10px;font-size:15px;color:#222;outline:none}
+.inset:focus{border-color:#4a7fb5;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 0 0 3px rgba(80,140,200,.35)}
+.row2{display:flex;gap:8px}.row2>*{flex:1;min-width:0}
+.btn{border-radius:8px;border:1px solid rgba(0,0,0,.45);color:#fff;font-weight:700;font-size:15px;padding:11px 10px;cursor:pointer;position:relative;overflow:hidden;text-shadow:0 -1px 0 rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.3);width:100%}
+.btn::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:48%;border-radius:6px 6px 12px 12px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.12));pointer-events:none}
+.btn:active{filter:brightness(.85);transform:translateY(1px)}
+.btn-green{background:linear-gradient(var(--green1),var(--green2) 50%,#3f9c22 51%,#57b637)}
+.btn-red{background:linear-gradient(#f28b82,#d92315 50%,#c11107 51%,#e03325)}
+.btn-gray{background:linear-gradient(#f4f4f4,#cfcfcf 50%,#bcbcbc 51%,#d6d6d6);color:#333;text-shadow:0 1px 0 #fff;border-color:#8e8e8e}
+.seg{display:flex;border:1px solid #7d7d7d;border-radius:8px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.6);margin-bottom:12px;background:#ddd}
+.seg button{flex:1;padding:9px 4px;border:0;border-right:1px solid #8a8a8a;background:linear-gradient(#fdfdfd,#d9d9d9 50%,#c9c9c9 51%,#e2e2e2);font-size:13px;font-weight:700;color:#555;cursor:pointer;text-shadow:0 1px 0 #fff}
+.seg button:last-child{border-right:0}
+.seg button.active{background:linear-gradient(#8db3d9,#5b84b1 50%,#4a719d 51%,#6b93bd);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.5);box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+ul.todo-list,ul.trash-list{list-style:none}
+.todo-item{display:flex;align-items:flex-start;gap:8px;padding:10px 10px 10px 6px;border-bottom:1px solid rgba(90,140,190,.35);min-height:52px}
+.todo-item:last-child{border-bottom:0}
+.todo-item.removing{opacity:0;transform:translateX(24px);transition:all .2s}
+.metal-check{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid #7a7a7a;background:radial-gradient(circle at 35% 28%,#fff,#d7d7d7 55%,#a9a9a9);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;margin-left:2px}
+.todo-item.done .metal-check{background:radial-gradient(circle at 35% 28%,#b9e39a,#5db23a 60%,#3f8f22);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.4);border-color:#2f6d18}
+.todo-content{flex:1;min-width:0}
+.todo-text{font-size:16px;line-height:1.35;word-break:break-word}
+.todo-item.done .todo-text{color:#8a8a8a;text-decoration:line-through}
+.todo-note-display{font-size:12px;color:#777;margin-top:2px;word-break:break-word}
+.due-badge{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;color:#315b85;background:linear-gradient(#eef5fc,#cfdff2);border:1px solid #8fb0d1;border-radius:9px;padding:2px 8px;box-shadow:inset 0 1px 0 #fff}
+.due-badge.overdue{color:#8f0d05;background:linear-gradient(#ffe9e6,#ffc9c2);border-color:#e08a80}
+.del-btn{flex:0 0 auto;border:1px solid #8f1007;border-radius:6px;background:linear-gradient(#f6a49c,#e2483a 50%,#c92b1d 51%,#dd5042);color:#fff;font-size:12px;font-weight:700;padding:6px 9px;cursor:pointer;text-shadow:0 -1px 0 rgba(0,0,0,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.del-btn:active{filter:brightness(.85)}
+.empty-state{text-align:center;color:#6d6d72;padding:28px 12px;font-size:14px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(#f7f7f7,#d4d4d4 50%,#c2c2c2 51%,#dbdbdb);border-top:1px solid #8e8e8e;box-shadow:inset 0 1px 0 #fff;font-size:13px;color:#444;text-shadow:0 1px 0 #fff}
+.toolbar button{border:1px solid #8a8a8a;border-radius:6px;background:linear-gradient(#fff,#dedede 50%,#cdcdcd 51%,#e6e6e6);padding:7px 10px;font-size:12px;font-weight:700;color:#444;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(0,0,0,.2);text-shadow:0 1px 0 #fff}
+.toolbar button:active{filter:brightness(.88)}
+.overlay{position:absolute;inset:0;background:rgba(10,15,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.overlay.open{display:flex}
+.modal{width:100%;max-height:82%;overflow:auto;background:var(--linen);border-top:1px solid #555;padding:12px 10px 16px;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.5);font-weight:700}
+.trash-item{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid rgba(90,140,190,.35)}
+.trash-item-info{flex:1;min-width:0}.trash-item-title{font-size:14px;font-weight:700;word-break:break-word}.trash-item-note{font-size:11px;color:#777;word-break:break-word}
+.small-btn{border-radius:6px;border:1px solid #777;padding:7px 9px;font-size:12px;font-weight:700;cursor:pointer;background:linear-gradient(#fff,#ddd 50%,#ccc 51%,#e4e4e4);color:#333;text-shadow:0 1px 0 #fff}
+.small-btn.restore{border-color:#2f6d18;color:#fff;background:linear-gradient(#9bdd7a,#4cae2c 50%,#3f9c22 51%,#57b637);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.small-btn.delete{border-color:#8f1007;color:#fff;background:linear-gradient(#f6a49c,#e2483a 50%,#c92b1d 51%,#dd5042);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.modal-foot{display:flex;gap:8px;margin-top:12px}.modal-foot>*{flex:1}
+.credit{text-align:center;font-size:11px;color:#555;padding:8px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.credit a{color:#315b85}
+@media(max-width:430px){body{padding:0}.phone{border-radius:0;min-height:100vh}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>●●●○○</span><span id="clock">--:--</span><span>▰▰▰</span></div>
+  <div class="navbar">
+    <button class="nav-btn" id="trash-toggle" aria-label="ゴミ箱を開く">🗑<span class="trash-badge" id="trash-badge">0</span></button>
+    <div class="nav-title"><h1>My Tasks</h1><p id="today-date">Loading…</p></div>
+    <button class="nav-btn" id="theme-toggle" aria-label="テーマ切り替え">☾</button>
+  </div>
+  <div class="main">
+    <div class="group"><div class="group-pad">
+      <label class="flabel" for="todo-input">新しいタスク</label>
+      <input class="inset" type="text" id="todo-input" placeholder="新しいタスクを追加..." autocomplete="off">
+      <div class="row2">
+        <div><label class="flabel" for="todo-datetime">期限</label><input class="inset" type="datetime-local" id="todo-datetime"></div>
+        <div><label class="flabel" for="todo-note">メモ</label><input class="inset" type="text" id="todo-note" placeholder="メモを追加..." autocomplete="off"></div>
+      </div>
+      <div style="height:10px"></div>
+      <button class="btn btn-green" id="add-button">追加</button>
+    </div></div>
+    <div class="seg" role="group" aria-label="フィルター">
+      <button data-filter="all" class="active">すべて</button>
+      <button data-filter="active">未完了</button>
+      <button data-filter="completed">完了</button>
+    </div>
+    <div class="group">
+      <ul class="todo-list" id="todo-list"></ul>
+      <div class="empty-state" id="empty-state"><div style="font-size:34px">🗒️</div><p id="empty-text">タスクが空っぽです！</p></div>
+    </div>
+    <p class="credit">iOS 6 style remake of <a href="https://github.com/potechilike/minimal_todo">potechilike/minimal_todo</a></p>
+  </div>
+  <div class="toolbar">
+    <span id="task-counter">残り 0 タスク</span>
+    <button id="clear-completed">完了済みをクリア</button>
+  </div>
+  <div class="overlay" id="trash-modal-overlay">
+    <div class="modal">
+      <div class="modal-head"><span>🗑 ゴミ箱</span><button class="small-btn" id="close-trash-modal">✕ 閉じる</button></div>
+      <div class="group">
+        <ul class="trash-list" id="trash-list"></ul>
+        <div class="empty-state" id="trash-empty-state"><div style="font-size:30px">🗑️</div><p>ゴミ箱は空っぽです</p></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-red" id="empty-trash-btn">ゴミ箱を空にする</button>
+        <button class="btn btn-gray" id="close-trash-action-btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const todoInput=$('todo-input'),todoDatetime=$('todo-datetime'),todoNote=$('todo-note'),todoList=$('todo-list'),emptyState=$('empty-state'),emptyText=$('empty-text'),taskCounter=$('task-counter'),trashList=$('trash-list'),trashEmptyState=$('trash-empty-state'),trashBadge=$('trash-badge'),overlay=$('trash-modal-overlay'),themeToggle=$('theme-toggle');
+function tick(){const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,20000);
+$('today-date').textContent=new Date().toLocaleDateString('ja-JP',{weekday:'long',month:'short',day:'numeric'});
+let todos=[],trash=[],currentFilter='all',currentTheme='light';
+try{todos=JSON.parse(localStorage.getItem('todos'))||[]}catch(e){todos=[]}
+try{trash=JSON.parse(localStorage.getItem('trash'))||[]}catch(e){trash=[]}
+currentTheme=localStorage.getItem('theme')||'light';
+document.documentElement.setAttribute('data-theme',currentTheme);
+function updateThemeIcon(){themeToggle.textContent=currentTheme==='dark'?'☀':'☾'}
+updateThemeIcon();
+function save(){localStorage.setItem('todos',JSON.stringify(todos));localStorage.setItem('trash',JSON.stringify(trash))}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function isOverdue(s){return s?new Date(s)<new Date():false}
+function fmt(s){if(!s)return'';const d=new Date(s),n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),tg=new Date(d.getFullYear(),d.getMonth(),d.getDate());const diff=Math.floor((tg-t)/86400000);let l=(d.getMonth()+1)+'/'+d.getDate();if(diff===0)l='今日';else if(diff===1)l='明日';else if(diff===-1)l='昨日';return l+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function renderTodos(){
+  todoList.innerHTML='';
+  const f=todos.filter(t=>currentFilter==='active'?!t.completed:currentFilter==='completed'?t.completed:true);
+  taskCounter.textContent='残り '+todos.filter(t=>!t.completed).length+' タスク';
+  if(!f.length){emptyState.style.display='block';emptyText.textContent=currentFilter==='active'?'未完了のタスクはありません':currentFilter==='completed'?'完了したタスクはありません':'タスクが空っぽです！新しいタスクを追加しましょう。'}
+  else{emptyState.style.display='none';f.forEach(t=>{
+    const li=document.createElement('li');li.className='todo-item'+(t.completed?' done':'');li.dataset.id=t.id;
+    const od=isOverdue(t.dueDate)&&!t.completed;
+    li.innerHTML='<button class="metal-check" aria-label="完了切替">✓</button><div class="todo-content"><div class="todo-text">'+esc(t.text)+'</div>'+(t.note?'<div class="todo-note-display">📝 '+esc(t.note)+'</div>':'')+(t.dueDate?'<span class="due-badge'+(od?' overdue':'')+'">'+(od?'⚠ ':'◷ ')+esc(fmt(t.dueDate))+'</span>':'')+'</div><button class="del-btn">削除</button>';
+    li.querySelector('.metal-check').addEventListener('click',()=>toggleTodo(t.id));
+    li.querySelector('.del-btn').addEventListener('click',()=>triggerDelete(t.id));
+    todoList.appendChild(li);});}
+  save();
+}
+function renderTrash(){
+  trashList.innerHTML='';
+  if(!trash.length){trashEmptyState.style.display='block';trashBadge.style.display='none'}
+  else{trashEmptyState.style.display='none';trashBadge.style.display='flex';trashBadge.textContent=trash.length;
+    trash.forEach(it=>{const li=document.createElement('li');li.className='trash-item';
+      li.innerHTML='<div class="trash-item-info"><div class="trash-item-title">'+esc(it.text)+'</div><div class="trash-item-note">'+esc(it.note?'メモ: '+it.note:'メモなし')+'</div></div><button class="small-btn restore">復元</button><button class="small-btn delete">完全削除</button>';
+      li.querySelector('.restore').addEventListener('click',()=>restoreTodo(it.id));
+      li.querySelector('.delete').addEventListener('click',()=>{trash=trash.filter(x=>x.id!==it.id);renderTrash()});
+      trashList.appendChild(li);});}
+  save();
+}
+function addTodo(){const text=todoInput.value.trim();if(!text)return;todos.push({id:Date.now(),text,completed:false,dueDate:todoDatetime.value||null,note:todoNote.value.trim()||null});todoInput.value='';todoDatetime.value='';todoNote.value='';renderTodos()}
+function toggleTodo(id){todos=todos.map(t=>t.id===id?{...t,completed:!t.completed}:t);setTimeout(renderTodos,180)}
+function triggerDelete(id){const el=document.querySelector('.todo-item[data-id="'+id+'"]');if(el){el.classList.add('removing');setTimeout(()=>moveToTrash(id),200)}else moveToTrash(id)}
+function moveToTrash(id){const t=todos.find(x=>x.id===id);if(t){trash.push(t);todos=todos.filter(x=>x.id!==id);renderTodos();renderTrash()}}
+function restoreTodo(id){const t=trash.find(x=>x.id===id);if(t){t.completed=false;todos.push(t);trash=trash.filter(x=>x.id!==id);renderTodos();renderTrash()}}
+$('add-button').addEventListener('click',addTodo);
+todoInput.addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
+todoNote.addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
+themeToggle.addEventListener('click',()=>{currentTheme=currentTheme==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',currentTheme);localStorage.setItem('theme',currentTheme);updateThemeIcon()});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;renderTodos()}));
+$('clear-completed').addEventListener('click',()=>{const c=todos.filter(t=>t.completed);if(c.length){trash=[...trash,...c];todos=todos.filter(t=>!t.completed);renderTodos();renderTrash()}});
+$('trash-toggle').addEventListener('click',()=>overlay.classList.add('open'));
+$('close-trash-modal').addEventListener('click',()=>overlay.classList.remove('open'));
+$('close-trash-action-btn').addEventListener('click',()=>overlay.classList.remove('open'));
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('open')});
+$('empty-trash-btn').addEventListener('click',()=>{trash=[];renderTrash()});
+renderTodos();renderTrash();
+</script>
+</body>
+</html>
